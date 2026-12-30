@@ -16,6 +16,7 @@ import {typography} from '../theme/typography';
 import {Recipe} from '../types/models';
 import {SearchStackParamList} from '../types/navigation';
 import {mapApiRecipe, rememberRecipes} from '../utils/recipes';
+import {getRecipeCardRenderCount} from '../utils/renderLog';
 
 type SearchNav = StackNavigationProp<SearchStackParamList, typeof SCREENS.SEARCH>;
 
@@ -129,6 +130,11 @@ export function SearchScreen() {
                   Пошук працює за назвою страви з DummyJSON.
                 </Text>
               </View>
+              {__DEV__ ? (
+                <Text style={[styles.aiText, {color: colors.textMuted}]}>
+                  Рендерів RecipeCard: {getRecipeCardRenderCount()}
+                </Text>
+              ) : null}
               <Text style={[styles.sectionTitle, {color: colors.text}]}>Результати</Text>
             </View>
           </View>

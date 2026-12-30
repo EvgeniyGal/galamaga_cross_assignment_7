@@ -4,6 +4,7 @@ import {useTheme} from '../context/ThemeContext';
 import {radii, sizes, spacing} from '../theme/spacing';
 import {typography} from '../theme/typography';
 import {CartItem} from '../types/models';
+import {logShoppingItemRender} from '../utils/renderLog';
 
 type Props = {
   item: CartItem;
@@ -22,6 +23,7 @@ const REMOVE_HIT_PADDING = spacing.sm;
  */
 export function ShoppingItem({item, onIncrease, onDecrease, onRemove}: Props) {
   const {colors} = useTheme();
+  logShoppingItemRender(item.id);
   const lineTotal = item.price * item.quantity;
 
   return (

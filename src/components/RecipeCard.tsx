@@ -16,6 +16,7 @@ import {useTheme} from '../context/ThemeContext';
 import {Recipe} from '../types/models';
 import {radii, sizes, spacing} from '../theme/spacing';
 import {typography} from '../theme/typography';
+import {logRecipeCardRender} from '../utils/renderLog';
 import {MatchBadge} from './MatchBadge';
 
 type Props = {
@@ -50,6 +51,7 @@ export function RecipeCard({
   const {width} = useWindowDimensions();
   const {colors} = useTheme();
   const thumb = Math.max(sizes.recipeThumb, Math.round(width * IMAGE_WIDTH_RATIO));
+  logRecipeCardRender(recipe.id);
   const [expanded, setExpanded] = useState(false);
   const progress = useSharedValue(0);
 
