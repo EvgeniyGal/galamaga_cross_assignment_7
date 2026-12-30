@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useCallback, useEffect, useState} from 'react';
 import {
   Image,
   StyleSheet,
@@ -7,6 +7,11 @@ import {
   View,
   useWindowDimensions,
 } from 'react-native';
+import Animated, {
+  useAnimatedStyle,
+  useSharedValue,
+  withTiming,
+} from 'react-native-reanimated';
 import {useTheme} from '../context/ThemeContext';
 import {Recipe} from '../types/models';
 import {radii, sizes, spacing} from '../theme/spacing';
@@ -26,7 +31,15 @@ const IMAGE_HEIGHT_COMPACT = 72;
 const SAVE_HIT_SIZE = 36;
 const SAVE_ICON_SIZE = 20;
 const IMAGE_WIDTH_RATIO = 0.22;
+const DETAILS_HEIGHT = 72;
+const ANIMATION_MS = 240;
+const CHEVRON_SIZE = 18;
 
+/**
+ * Картка рецепта в списку.
+ * Натискання на картку відкриває деталі, а стрілка розгортає короткий опис
+ * з анімацією висоти й прозорості через Reanimated.
+ */
 export function RecipeCard({
   recipe,
   onPress,
@@ -37,6 +50,34 @@ export function RecipeCard({
   const {width} = useWindowDimensions();
   const {colors} = useTheme();
   const thumb = Math.max(sizes.recipeThumb, Math.round(width * IMAGE_WIDTH_RATIO));
+  const [expanded, setExpanded] = useState(false);
+  const progress = useSharedValue(0);
+
+  // FlatList перевикористовує рядки, тому при зміні рецепта ховаємо деталі.
+  useEffect(() => {
+    setExpanded(false);
+    progress.value = 0;
+  }, [progress, recipe.id]);
+
+  const toggleExpanded = useCallback(() => {
+    setExpanded(current => {
+      const next = !current;
+      progress.value = withTiming(next ? 1 : 0, {duration: ANIMATION_MS});
+      return next;
+    });
+  }, [progress]);
+
+  const detailsStyle = useAnimatedStyle(() => ({
+    height: progress.value * DETAILS_HEIGHT,
+    opacity: progress.value,
+    transform: [{translateY: (1 - progress.value) * -6}],
+  }));
+
+  const chevronStyle = useAnimatedStyle(() => ({
+    transform: [{rotate: `${progress.value * 180}deg`}],
+  }));
+
+  const previewIngredients = (recipe.ingredients ?? []).slice(0, 3).join(', ');
 
   return (
     <TouchableOpacity
@@ -59,14 +100,31 @@ export function RecipeCard({
         <Text style={[styles.meta, {color: colors.textMuted}]}>
           {recipe.minutes} хв · {recipe.calories} ккал
         </Text>
+        <Animated.View style={[styles.details, detailsStyle]}>
+          <Text style={[styles.detailsText, {color: colors.textMuted}]} numberOfLines={3}>
+            {recipe.matchLabel}
+            {previewIngredients ? ` · ${previewIngredients}` : ''}
+          </Text>
+        </Animated.View>
       </View>
-      <TouchableOpacity
-        onPress={onSavePress}
-        style={styles.save}
-        accessibilityRole="button"
-        accessibilityLabel="Зберегти рецепт">
-        <Text style={[styles.saveIcon, {color: colors.primary}]}>♡</Text>
-      </TouchableOpacity>
+      <View style={styles.actions}>
+        <TouchableOpacity
+          onPress={onSavePress}
+          style={styles.save}
+          accessibilityRole="button"
+          accessibilityLabel="Зберегти рецепт">
+          <Text style={[styles.saveIcon, {color: colors.primary}]}>♡</Text>
+        </TouchableOpacity>
+        <TouchableOpacity
+          onPress={toggleExpanded}
+          style={styles.save}
+          accessibilityRole="button"
+          accessibilityLabel={expanded ? 'Згорнути деталі рецепта' : 'Розгорнути деталі рецепта'}>
+          <Animated.Text style={[styles.chevron, {color: colors.primary}, chevronStyle]}>
+            ⌄
+          </Animated.Text>
+        </TouchableOpacity>
+      </View>
     </TouchableOpacity>
   );
 }
@@ -76,7 +134,7 @@ const styles = StyleSheet.create({
     borderRadius: radii.lg,
     padding: spacing.md,
     flexDirection: 'row',
-    alignItems: 'center',
+    alignItems: 'flex-start',
     gap: spacing.md,
     borderWidth: 1,
   },
@@ -102,6 +160,15 @@ const styles = StyleSheet.create({
   meta: {
     ...typography.caption,
   },
+  details: {
+    overflow: 'hidden',
+  },
+  detailsText: {
+    ...typography.caption,
+  },
+  actions: {
+    alignItems: 'center',
+  },
   save: {
     width: SAVE_HIT_SIZE,
     height: SAVE_HIT_SIZE,
@@ -110,5 +177,9 @@ const styles = StyleSheet.create({
   },
   saveIcon: {
     fontSize: SAVE_ICON_SIZE,
+  },
+  chevron: {
+    fontSize: CHEVRON_SIZE,
+    fontWeight: '700',
   },
 });
