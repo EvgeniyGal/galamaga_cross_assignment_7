@@ -10,7 +10,8 @@
     "start": "react-native start",
     "test": "jest",
     "bundle:android": "react-native bundle --platform android --dev false --entry-file index.js --bundle-output dist/index.android.bundle --sourcemap-output dist/index.android.bundle.map",
-    "bundle:analyze": "source-map-explorer dist/index.android.bundle dist/index.android.bundle.map --html bundle-report/bundle-report.html --no-border-checks"
+    "bundle:analyze": "source-map-explorer dist/index.android.bundle --html bundle-report/bundle-report.html --no-border-checks",
+    "bundle:report": "node scripts/analyze-bundle.js dist/index.android.bundle dist/index.android.bundle.map bundle-report/bundle-analysis.json"
   },
   "dependencies": {
     "@react-native-masked-view/masked-view": "^0.3.2",
@@ -20,7 +21,7 @@
     "@react-navigation/native": "^7.5.5",
     "@react-navigation/stack": "^7.13.0",
     "@reduxjs/toolkit": "^2.17.0",
-    "moment": "^2.31.0",
+    "dayjs": "^1.11.23",
     "react": "19.3.0",
     "react-native": "0.89.1",
     "react-native-gesture-handler": "^3.5.2",
@@ -49,6 +50,7 @@
     "eslint": "^8.19.0",
     "jest": "^29.6.3",
     "prettier": "2.8.8",
+    "react-native-bundle-visualizer": "^4.0.0",
     "react-test-renderer": "19.3.0",
     "source-map-explorer": "^2.5.3",
     "typescript": "^6.0.3"

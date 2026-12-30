@@ -1,9 +1,9 @@
-import moment from 'moment';
-import 'moment/locale/uk';
+import dayjs from 'dayjs';
+import 'dayjs/locale/uk';
 
-moment.locale('uk');
+dayjs.locale('uk');
 
 /** Форматує ISO-дату замовлення для списку історії. */
 export function formatOrderDate(isoDate: string): string {
-  return moment(isoDate).format('DD.MM.YYYY');
+  return dayjs(isoDate).format('DD.MM.YYYY');
 }
