@@ -10,6 +10,7 @@ import {orderHistory} from '../data/mock';
 import {radii, spacing} from '../theme/spacing';
 import {typography} from '../theme/typography';
 import {ProfileStackParamList} from '../types/navigation';
+import {formatOrderDate} from '../utils/formatDate';
 import {getRecipeById, mapApiRecipe, rememberRecipes} from '../utils/recipes';
 
 type ProfileNav = StackNavigationProp<ProfileStackParamList>;
@@ -60,7 +61,7 @@ export function OrderHistoryScreen() {
                 </Text>
               </View>
               <Text style={[styles.meta, {color: colors.textMuted}]}>
-                {item.date} · {item.status}
+                {formatOrderDate(item.date)} · {item.status}
               </Text>
             </TouchableOpacity>
           );
