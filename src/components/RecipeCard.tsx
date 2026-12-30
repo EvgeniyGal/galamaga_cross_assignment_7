@@ -1,4 +1,4 @@
-import React, {useCallback, useEffect, useState} from 'react';
+import React, {memo, useCallback, useEffect, useMemo, useState} from 'react';
 import {
   Image,
   StyleSheet,
@@ -21,7 +21,7 @@ import {MatchBadge} from './MatchBadge';
 
 type Props = {
   recipe: Recipe;
-  onPress?: () => void;
+  onPress?: (recipeId: string) => void;
   onSavePress?: () => void;
   compact?: boolean;
   showMatch?: boolean;
@@ -35,13 +35,15 @@ const IMAGE_WIDTH_RATIO = 0.22;
 const DETAILS_HEIGHT = 72;
 const ANIMATION_MS = 240;
 const CHEVRON_SIZE = 18;
+const PREVIEW_INGREDIENT_COUNT = 3;
 
 /**
  * Картка рецепта в списку.
  * Натискання на картку відкриває деталі, а стрілка розгортає короткий опис
  * з анімацією висоти й прозорості через Reanimated.
+ * React.memo пропускає ререндер, якщо recipe і колбеки не змінилися.
  */
-export function RecipeCard({
+function RecipeCardComponent({
   recipe,
   onPress,
   onSavePress,
@@ -50,8 +52,15 @@ export function RecipeCard({
 }: Props) {
   const {width} = useWindowDimensions();
   const {colors} = useTheme();
-  const thumb = Math.max(sizes.recipeThumb, Math.round(width * IMAGE_WIDTH_RATIO));
   logRecipeCardRender(recipe.id);
+  const thumb = useMemo(
+    () => Math.max(sizes.recipeThumb, Math.round(width * IMAGE_WIDTH_RATIO)),
+    [width],
+  );
+  const previewIngredients = useMemo(
+    () => (recipe.ingredients ?? []).slice(0, PREVIEW_INGREDIENT_COUNT).join(', '),
+    [recipe.ingredients],
+  );
   const [expanded, setExpanded] = useState(false);
   const progress = useSharedValue(0);
 
@@ -69,6 +78,10 @@ export function RecipeCard({
     });
   }, [progress]);
 
+  const handlePress = useCallback(() => {
+    onPress?.(recipe.id);
+  }, [onPress, recipe.id]);
+
   const detailsStyle = useAnimatedStyle(() => ({
     height: progress.value * DETAILS_HEIGHT,
     opacity: progress.value,
@@ -79,12 +92,10 @@ export function RecipeCard({
     transform: [{rotate: `${progress.value * 180}deg`}],
   }));
 
-  const previewIngredients = (recipe.ingredients ?? []).slice(0, 3).join(', ');
-
   return (
     <TouchableOpacity
       activeOpacity={0.9}
-      onPress={onPress}
+      onPress={handlePress}
       style={[
         styles.card,
         compact && styles.compact,
@@ -130,6 +141,8 @@ export function RecipeCard({
     </TouchableOpacity>
   );
 }
+
+export const RecipeCard = memo(RecipeCardComponent);
 
 const styles = StyleSheet.create({
   card: {

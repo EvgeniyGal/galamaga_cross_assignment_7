@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import React, {useCallback, useEffect, useMemo, useState} from 'react';
 import {ActivityIndicator, FlatList, StyleSheet, Text, View} from 'react-native';
 import {useNavigation} from '@react-navigation/native';
 import {StackNavigationProp} from '@react-navigation/stack';
@@ -62,8 +62,28 @@ export function SearchScreen() {
     };
   }, []);
 
-  const results = recipes.filter(recipe =>
-    recipe.title.toLowerCase().includes(query.toLowerCase()),
+  const results = useMemo(
+    () =>
+      recipes.filter(recipe =>
+        recipe.title.toLowerCase().includes(query.toLowerCase()),
+      ),
+    [query, recipes],
+  );
+
+  const handleOpenRecipe = useCallback(
+    (recipeId: string) => {
+      navigation.navigate(SCREENS.RECIPE_DETAILS, {recipeId});
+    },
+    [navigation],
+  );
+
+  const renderRecipe = useCallback(
+    ({item}: {item: Recipe}) => (
+      <View style={styles.cardWrap}>
+        <RecipeCard recipe={item} showMatch onPress={handleOpenRecipe} />
+      </View>
+    ),
+    [handleOpenRecipe],
   );
 
   if (loading) {
@@ -139,17 +159,7 @@ export function SearchScreen() {
             </View>
           </View>
         }
-        renderItem={({item}) => (
-          <View style={styles.cardWrap}>
-            <RecipeCard
-              recipe={item}
-              showMatch
-              onPress={() =>
-                navigation.navigate(SCREENS.RECIPE_DETAILS, {recipeId: item.id})
-              }
-            />
-          </View>
-        )}
+        renderItem={renderRecipe}
       />
     </Screen>
   );

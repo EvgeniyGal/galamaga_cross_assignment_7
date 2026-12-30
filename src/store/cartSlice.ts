@@ -55,8 +55,24 @@ const cartSlice = createSlice({
         item.quantity = Math.max(MIN_CART_QUANTITY, action.payload.quantity);
       }
     },
+    incrementItem: (state, action: PayloadAction<string>) => {
+      const item = state.find(entry => entry.id === action.payload);
+
+      if (item) {
+        item.quantity += DEFAULT_CART_QUANTITY;
+      }
+    },
+    decrementItem: (state, action: PayloadAction<string>) => {
+      const item = state.find(entry => entry.id === action.payload);
+
+      // Нижче мінімуму не опускаємося: видалення робить окрема кнопка.
+      if (item && item.quantity > MIN_CART_QUANTITY) {
+        item.quantity -= DEFAULT_CART_QUANTITY;
+      }
+    },
   },
 });
 
-export const {addItem, removeItem, updateQuantity} = cartSlice.actions;
+export const {addItem, removeItem, updateQuantity, incrementItem, decrementItem} =
+  cartSlice.actions;
 export default cartSlice.reducer;

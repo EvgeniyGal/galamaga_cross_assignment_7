@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {memo, useMemo} from 'react';
 import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
 import {useTheme} from '../context/ThemeContext';
 import {radii, sizes, spacing} from '../theme/spacing';
@@ -20,11 +20,15 @@ const REMOVE_HIT_PADDING = spacing.sm;
  * Рядок кошика.
  * ID товару приходить через пропси, щоб батьківський екран
  * міг відправити Redux-дії видалення та зміни кількості.
+ * React.memo лишає рядок без змін, якщо оновилася інша позиція.
  */
-export function ShoppingItem({item, onIncrease, onDecrease, onRemove}: Props) {
+function ShoppingItemComponent({item, onIncrease, onDecrease, onRemove}: Props) {
   const {colors} = useTheme();
   logShoppingItemRender(item.id);
-  const lineTotal = item.price * item.quantity;
+  const lineTotal = useMemo(
+    () => item.price * item.quantity,
+    [item.price, item.quantity],
+  );
 
   return (
     <View
@@ -72,6 +76,8 @@ export function ShoppingItem({item, onIncrease, onDecrease, onRemove}: Props) {
     </View>
   );
 }
+
+export const ShoppingItem = memo(ShoppingItemComponent);
 
 const styles = StyleSheet.create({
   row: {

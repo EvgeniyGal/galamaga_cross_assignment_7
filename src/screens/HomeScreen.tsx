@@ -1,4 +1,4 @@
-import React, {useContext, useEffect, useMemo, useState} from 'react';
+import React, {useCallback, useContext, useEffect, useMemo, useState} from 'react';
 import {
   ActivityIndicator,
   FlatList,
@@ -102,6 +102,30 @@ export function HomeScreen() {
     });
   }, [category, maxCalories, query, recipes]);
 
+  const handleOpenRecipe = useCallback(
+    (recipeId: string) => {
+      navigation.navigate(SCREENS.RECIPE_DETAILS, {recipeId});
+    },
+    [navigation],
+  );
+
+  const handleOpenSearch = useCallback(() => {
+    navigateToSearchTab(navigation);
+  }, [navigation]);
+
+  const handleOpenAi = useCallback(() => {
+    navigateToAiTab(navigation);
+  }, [navigation]);
+
+  const renderRecipe = useCallback(
+    ({item}: {item: Recipe}) => (
+      <View style={[styles.cardWrap, columns > 1 && styles.cardHalf]}>
+        <RecipeCard recipe={item} onPress={handleOpenRecipe} />
+      </View>
+    ),
+    [columns, handleOpenRecipe],
+  );
+
   if (loading) {
     return (
       <Screen>
@@ -157,7 +181,7 @@ export function HomeScreen() {
               title="Що в холодильнику?"
               description="Додайте продукти, які є вдома, і AI підбере рецепти та порахує порції."
               actionLabel="Підібрати з AI →"
-              onPress={() => navigateToAiTab(navigation)}
+              onPress={handleOpenAi}
             />
             <CategoryList
               items={homeCategories}
@@ -173,22 +197,13 @@ export function HomeScreen() {
               <Text style={[styles.sectionTitle, {color: colors.text}]}>
                 Рекомендовані рецепти
               </Text>
-              <TouchableOpacity onPress={() => navigateToSearchTab(navigation)}>
+              <TouchableOpacity onPress={handleOpenSearch}>
                 <Text style={[styles.link, {color: colors.primary}]}>Усі →</Text>
               </TouchableOpacity>
             </View>
           </View>
         }
-        renderItem={({item}) => (
-          <View style={[styles.cardWrap, columns > 1 && styles.cardHalf]}>
-            <RecipeCard
-              recipe={item}
-              onPress={() =>
-                navigation.navigate(SCREENS.RECIPE_DETAILS, {recipeId: item.id})
-              }
-            />
-          </View>
-        )}
+        renderItem={renderRecipe}
       />
     </Screen>
   );

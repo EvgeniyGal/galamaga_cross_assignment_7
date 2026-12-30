@@ -16,11 +16,10 @@ import {typography} from '../theme/typography';
 import {CartStackParamList} from '../types/navigation';
 import {RootState} from '../store';
 import {
-  DEFAULT_CART_QUANTITY,
-  MIN_CART_QUANTITY,
   addItem,
+  decrementItem,
+  incrementItem,
   removeItem,
-  updateQuantity,
 } from '../store/cartSlice';
 import {getRecipeById, mapApiRecipe, rememberRecipes} from '../utils/recipes';
 
@@ -75,31 +74,33 @@ export function CartScreen() {
     }, [portions, recipeId]),
   );
 
-  const handleRemove = (id: string) => {
-    dispatch(removeItem(id));
-  };
+  const handleRemove = useCallback(
+    (id: string) => {
+      dispatch(removeItem(id));
+    },
+    [dispatch],
+  );
 
-  const handleIncrease = (id: string) => {
-    const item = cart.find(entry => entry.id === id);
-    if (!item) {
-      return;
-    }
-    dispatch(updateQuantity({id, quantity: item.quantity + DEFAULT_CART_QUANTITY}));
-  };
+  const handleIncrease = useCallback(
+    (id: string) => {
+      dispatch(incrementItem(id));
+    },
+    [dispatch],
+  );
 
-  const handleDecrease = (id: string) => {
-    const item = cart.find(entry => entry.id === id);
-    if (!item) {
-      return;
-    }
+  const handleDecrease = useCallback(
+    (id: string) => {
+      dispatch(decrementItem(id));
+    },
+    [dispatch],
+  );
 
-    // Нижче мінімуму не опускаємося: видалення робить окрема кнопка.
-    if (item.quantity <= MIN_CART_QUANTITY) {
-      return;
-    }
-
-    dispatch(updateQuantity({id, quantity: item.quantity - DEFAULT_CART_QUANTITY}));
-  };
+  const handleAddProduct = useCallback(
+    (product: (typeof groceryCatalog)[number]) => {
+      dispatch(addItem(product));
+    },
+    [dispatch],
+  );
 
   return (
     <Screen>
@@ -143,7 +144,7 @@ export function CartScreen() {
               <PrimaryButton
                 title="Додати"
                 variant="secondary"
-                onPress={() => dispatch(addItem(product))}
+                onPress={() => handleAddProduct(product)}
                 style={styles.addButton}
               />
             </View>
