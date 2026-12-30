@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Аналіз JS-бандлу: moment → dayjs</title>
+    <style>
+      body {
+        font-family: Segoe UI, sans-serif;
+        margin: 32px;
+        color: #2b211a;
+        background: #fffbf7;
+      }
+      h1 { margin-bottom: 8px; }
+      .muted { color: #7a6a60; }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        margin-top: 20px;
+        background: #fff;
+      }
+      th, td {
+        border: 1px solid #f0e6dc;
+        padding: 10px 12px;
+        text-align: left;
+      }
+      th { background: #f6eee6; }
+      .good { color: #2e7d52; font-weight: 700; }
+    </style>
+  </head>
+  <body>
+    <h1>СмакAI — аналіз бандлу</h1>
+    <p class="muted">
+      Production JS bundle для Android. Важку бібліотеку <code>moment</code>
+      замінено на <code>dayjs</code>. Розмір знято з файлу бандла Metro,
+      внесок модулів пораховано за source map.
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th>Показник</th>
+          <th>З moment</th>
+          <th>З dayjs</th>
+          <th>Різниця</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Розмір JS-бандлу</td>
+          <td>5 533 689 байт (5.28 MB)</td>
+          <td>5 383 086 байт (5.13 MB)</td>
+          <td class="good">−150 603 байт (−2.7%)</td>
+        </tr>
+        <tr>
+          <td>Внесок бібліотеки дат у бандл</td>
+          <td>moment + locale uk: 114 460 байт</td>
+          <td>dayjs + locale uk: 10 292 байт</td>
+          <td class="good">−104 168 байт</td>
+        </tr>
+        <tr>
+          <td>Розмір пакета в node_modules</td>
+          <td>4 497 001 байт</td>
+          <td>681 693 байт</td>
+          <td class="good">−3 815 308 байт</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>
+      Форматування дат історії замовлень лишилося тим самим:
+      <code>DD.MM.YYYY</code>.
+    </p>
+  </body>
+</html>

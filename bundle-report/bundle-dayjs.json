@@ -1,0 +1,119 @@
+{
+  "bundlePath": "dist/index.android.bundle",
+  "bundleSize": 5383086,
+  "mappedBytes": 3362188,
+  "momentBytes": 0,
+  "dayjsBytes": 10292,
+  "topModules": [
+    {
+      "source": "D:\\projects\\goit\\react native\\galamaga_cross_assignment_7\\node_modules\\react-native\\Libraries\\Renderer\\implementations\\ReactFabric-prod.js",
+      "size": 319558
+    },
+    {
+      "source": "D:\\projects\\goit\\react native\\galamaga_cross_assignment_7\\node_modules\\@reduxjs\\toolkit\\dist\\redux-toolkit.modern.mjs",
+      "size": 55292
+    },
+    {
+      "source": "D:\\projects\\goit\\react native\\galamaga_cross_assignment_7\\node_modules\\immer\\dist\\immer.legacy-esm.js",
+      "size": 48644
+    },
+    {
+      "source": "D:\\projects\\goit\\react native\\galamaga_cross_assignment_7\\node_modules\\@react-native\\virtualized-lists\\Lists\\VirtualizedList.js",
+      "size": 45589
+    },
+    {
+      "source": "D:\\projects\\goit\\react native\\galamaga_cross_assignment_7\\node_modules\\react-native-reanimated\\src\\common\\style\\processors\\backgroundImage.ts",
+      "size": 36638
+    },
+    {
+      "source": "D:\\projects\\goit\\react native\\galamaga_cross_assignment_7\\node_modules\\react-native-reanimated\\src\\layoutReanimation\\SharedTransition.ts",
+      "size": 29139
+    },
+    {
+      "source": "D:\\projects\\goit\\react native\\galamaga_cross_assignment_7\\node_modules\\react-redux\\dist\\react-redux.legacy-esm.js",
+      "size": 27271
+    },
+    {
+      "source": "D:\\projects\\goit\\react native\\galamaga_cross_assignment_7\\node_modules\\react-native-reanimated\\src\\layoutReanimation\\defaultAnimations\\Zoom.ts",
+      "size": 25554
+    },
+    {
+      "source": "D:\\projects\\goit\\react native\\galamaga_cross_assignment_7\\node_modules\\react-native-reanimated\\src\\index.ts",
+      "size": 23348
+    },
+    {
+      "source": "D:\\projects\\goit\\react native\\galamaga_cross_assignment_7\\node_modules\\react-native-drawer-layout\\lib\\module\\views\\Drawer.native.js",
+      "size": 23008
+    },
+    {
+      "source": "D:\\projects\\goit\\react native\\galamaga_cross_assignment_7\\node_modules\\react-native-reanimated\\src\\animation\\transformationMatrix\\matrixUtils.tsx",
+      "size": 22860
+    },
+    {
+      "source": "D:\\projects\\goit\\react native\\galamaga_cross_assignment_7\\node_modules\\react-native-worklets\\src\\memory\\serializable.native.ts",
+      "size": 22193
+    },
+    {
+      "source": "D:\\projects\\goit\\react native\\galamaga_cross_assignment_7\\node_modules\\react-native-reanimated\\src\\Colors.ts",
+      "size": 20943
+    },
+    {
+      "source": "D:\\projects\\goit\\react native\\galamaga_cross_assignment_7\\node_modules\\react-native\\Libraries\\Components\\ScrollView\\ScrollView.js",
+      "size": 20585
+    },
+    {
+      "source": "D:\\projects\\goit\\react native\\galamaga_cross_assignment_7\\node_modules\\react-native\\src\\private\\featureflags\\ReactNativeFeatureFlags.js",
+      "size": 20445
+    },
+    {
+      "source": "D:\\projects\\goit\\react native\\galamaga_cross_assignment_7\\node_modules\\react-native-reanimated\\src\\layoutReanimation\\defaultAnimations\\Flip.ts",
+      "size": 19477
+    },
+    {
+      "source": "D:\\projects\\goit\\react native\\galamaga_cross_assignment_7\\node_modules\\react-native-reanimated\\src\\layoutReanimation\\defaultAnimations\\Bounce.ts",
+      "size": 19085
+    },
+    {
+      "source": "D:\\projects\\goit\\react native\\galamaga_cross_assignment_7\\node_modules\\react-native-gesture-handler\\src\\v3\\components\\StatefulPressable.tsx",
+      "size": 18094
+    },
+    {
+      "source": "D:\\projects\\goit\\react native\\galamaga_cross_assignment_7\\node_modules\\react-native-reanimated\\src\\layoutReanimation\\defaultAnimations\\Fade.ts",
+      "size": 16711
+    },
+    {
+      "source": "D:\\projects\\goit\\react native\\galamaga_cross_assignment_7\\node_modules\\@react-navigation\\core\\lib\\module\\useNavigationBuilder.js",
+      "size": 16356
+    },
+    {
+      "source": "D:\\projects\\goit\\react native\\galamaga_cross_assignment_7\\node_modules\\react-native-gesture-handler\\src\\components\\Pressable\\Pressable.tsx",
+      "size": 15930
+    },
+    {
+      "source": "D:\\projects\\goit\\react native\\galamaga_cross_assignment_7\\node_modules\\react-native-reanimated\\src\\layoutReanimation\\defaultAnimations\\Rotate.ts",
+      "size": 15871
+    },
+    {
+      "source": "D:\\projects\\goit\\react native\\galamaga_cross_assignment_7\\node_modules\\@react-navigation\\stack\\lib\\module\\views\\Stack\\CardStack.js",
+      "size": 15351
+    },
+    {
+      "source": "D:\\projects\\goit\\react native\\galamaga_cross_assignment_7\\node_modules\\react-native\\Libraries\\Network\\XMLHttpRequest.js",
+      "size": 15205
+    },
+    {
+      "source": "D:\\projects\\goit\\react native\\galamaga_cross_assignment_7\\node_modules\\react\\cjs\\react.production.js",
+      "size": 14721
+    }
+  ],
+  "dateLibraryModules": [
+    {
+      "source": "D:\\projects\\goit\\react native\\galamaga_cross_assignment_7\\node_modules\\dayjs\\dayjs.min.js",
+      "size": 8387
+    },
+    {
+      "source": "D:\\projects\\goit\\react native\\galamaga_cross_assignment_7\\node_modules\\dayjs\\locale\\uk.js",
+      "size": 1905
+    }
+  ]
+}

@@ -120,6 +120,8 @@ yarn-error.log
 # Bundle artifact
 *.jsbundle
 dist/
+bundle-report/*.bundle
+bundle-report/*.tsv
 
 # Ruby / CocoaPods
 **/Pods/
